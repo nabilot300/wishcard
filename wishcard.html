@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎂💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-soft: #ffe4ec;
+      --pink-mid: #ff9ebb;
+      --pink-deep: #ff5c8a;
+      --lavender: #f3e8ff;
+      --cream: #fff9fb;
+      --text-main: #5b3746;
+      --text-soft: #8c5a6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Fredoka', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe0ec 45%, #f3e5ff 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Hiasan Latar Belakang Berterbangan */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -50px;
+      opacity: 0.65;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Canvas Konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ==================== SKRIN 1: SAMPUL SURAT ==================== */
+    .envelope-screen {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .envelope-screen.hide {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .intro-badge {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      box-shadow: 0 6px 20px rgba(255, 92, 138, 0.15);
+      margin-bottom: 24px;
+      animation: bounceSlow 2.4s ease-in-out infinite;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 290px;
+      height: 195px;
+      cursor: pointer;
+      animation: floatGentle 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.06);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #ffb6cc, #ff8fb1);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(255, 92, 138, 0.28);
+      overflow: hidden;
+    }
+
+    /* Lipatan sampul */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 145px solid transparent;
+      border-right: 145px solid transparent;
+      border-top: 105px solid #ffd1df;
+      filter: drop-shadow(0 4px 6px rgba(200, 70, 110, 0.12));
+      z-index: 2;
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 148px solid #ffa3bf;
+      border-top: 100px solid transparent;
+      border-bottom: 95px solid #ffa3bf;
+      z-index: 1;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-right: 148px solid #ff97b7;
+      border-top: 100px solid transparent;
+      border-bottom: 95px solid #ff97b7;
+      z-index: 1;
+    }
+
+    /* Cop Hati di Tengah */
+    .heart-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      z-index: 4;
+      box-shadow: 0 8px 20px rgba(255, 60, 120, 0.25);
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    .tap-hint {
+      margin-top: 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      letter-spacing: 0.3px;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      25% { transform: translate(-50%, -50%) scale(1.13); }
+      45% { transform: translate(-50%, -50%) scale(1); }
+      65% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    /* ==================== SKRIN 2: KAD UCAPAN ==================== */
+    .card-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 3px solid #ffffff;
+      border-radius: 32px;
+      padding: 36px 28px 30px;
+      box-shadow: 0 24px 60px rgba(255, 105, 150, 0.22);
+      text-align: center;
+      display: none;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+
+    .card-container.show {
+      display: block;
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Butang Muzik */
+    .music-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff0f5;
+      border: 2px solid #ffd6e4;
+      color: var(--pink-deep);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn:hover {
+      background: #ffe0ec;
+      transform: scale(1.05);
+    }
+
+    /* Watak Comel / Kek Interaktif */
+    .cake-area {
+      margin: 6px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cake-svg {
+      width: 145px;
+      height: 145px;
+      filter: drop-shadow(0 10px 16px rgba(255, 110, 150, 0.2));
+      transition: transform 0.25s ease;
+    }
+
+    .cake-area:hover .cake-svg {
+      transform: scale(1.06);
+    }
+
+    .flame {
+      transform-origin: 100px 44px;
+      animation: flicker 0.55s ease-in-out infinite alternate;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.35s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 1.15) rotate(3deg); }
+    }
+
+    .cake-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: #fff0f5;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-top: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Tajuk Ucapan */
+    .card-subtitle {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #c27ba0;
+      margin-top: 14px;
+    }
+
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.85rem, 5vw, 2.45rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff4d88, #b565f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 18px;
+      line-height: 1.2;
+    }
+
+    /* Kotak Ruang Ucapan Anda */
+    .wish-box {
+      position: relative;
+      background: linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
+      border: 2px dashed #ffb8d0;
+      border-radius: 22px;
+      padding: 24px 22px;
+      margin: 10px 0 22px;
+      text-align: left;
+      box-shadow: inset 0 2px 12px rgba(255, 160, 190, 0.1);
+    }
+
+    .wish-box::before {
+      content: '🎀';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      background: #fff;
+      padding: 0 8px;
+      border-radius: 50%;
+    }
+
+    .wish-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: pre-line; /* Menjaga jarak baris & perenggan anda */
+    }
+
+    .signature {
+      margin-top: 16px;
+      text-align: right;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    /* Butang Interaktif Bawah */
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cute-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b9d, #ff477e);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3);
+    }
+
+    .btn-secondary {
+      background: #f6ebff;
+      color: #8f47c7;
+      border: 2px solid #e5caff;
+    }
+
+    .cute-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .cute-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Toast Pelukan */
+    .hug-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #ffffff;
+      color: var(--pink-deep);
+      border: 2px solid #ffb8d0;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(255, 92, 138, 0.25);
+      z-index: 60;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .hug-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card-container {
+        padding: 34px 18px 24px;
+      }
+      .wish-box {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- ✏️ RUANG UNTUK ANDA TULIS NAMA & UCAPAN (UBAH DI DALAM TANDA PETIK)   -->
+  <!-- ===================================================================== -->
+  <script>
+    const TETAPAN_KAD = {
+      // 1. Nama panggilan teman wanita anda
+      namaTemanWanita: "Aqilah",
+
+      // 2. Ucapan anda untuk dia (boleh tekan Enter untuk perenggan baru!)
+      ucapanSaya: `Happy Birthday🎂✨
+
+Hai!, nak cakap sikit je ni, terima kasih sebab before this jadi kawan and walaupun sekarang stranger HAHA but its okay. Aku buat wishcard ni pun sebab nak wish birthday kau hihi.
+
+Semoga Allah permudahkan segala urusan kau dan diberikan umur yang berkat aamiin. Teruskan usaha untuk capai impian and menang dalam pertandingan ii apa ii yang dapat menyuntik semangat untuk berjaya! ❤️`,
+
+      // 3. Nama atau panggilan anda di bahagian bawah kad
+      namaAnda: "Dari: Nabilotsokuatdrama"
+    };
+  </script>
+  <!-- ===================================================================== -->
+
+
+  <!-- Latar Belakang Hati & Bintang -->
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <!-- Kanvas Konfeti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- SKRIN 1: SAMPUL SURAT -->
+  <div class="envelope-screen" id="envelope-screen">
+    <div class="intro-badge" id="intro-badge">✨ Nah, ada something ni ✨</div>
+
+    <div class="envelope-wrapper" id="open-card-btn" title="Tekan untuk buka kad">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="heart-seal">💌</div>
+      </div>
+    </div>
+
+    <p class="tap-hint">👆 Cuba tekan emoji tengah ii tu</p>
+  </div>
+
+  <!-- SKRIN 2: KAD HARI LAHIR -->
+  <main class="card-container" id="card-container">
+    <button class="music-btn" id="music-toggle">🔊 Muzik: ON</button>
+
+    <!-- Kek Hari Lahir Comel (Boleh diklik untuk tiup lilin) -->
+    <div class="cake-area" id="cake-area">
+      <svg class="cake-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pinggan -->
+        <ellipse cx="100" cy="172" rx="76" ry="14" fill="#ffe0ec" />
+        <ellipse cx="100" cy="169" rx="68" ry="10" fill="#ffffff" />
+
+        <!-- Badan Kek Bawah -->
+        <rect x="42" y="114" width="116" height="52" rx="14" fill="#ff9ebb" />
+        <!-- Krim Meleleh Bawah -->
+        <path d="M42 126 Q56 140 70 126 Q85 142 100 126 Q115 142 130 126 Q144 140 158 126 L158 114 Q158 106 150 106 L50 106 Q42 106 42 114 Z" fill="#fff5f8" />
+
+        <!-- Badan Kek Atas -->
+        <rect x="58" y="74" width="84" height="40" rx="12" fill="#ffc2d6" />
+        <!-- Krim Meleleh Atas -->
+        <path d="M58 84 Q70 96 82 84 Q91 97 100 84 Q109 97 118 84 Q130 96 142 84 L142 76 Q142 68 134 68 L66 68 Q58 68 58 76 Z" fill="#ffffff" />
+
+        <!-- Mata & Senyuman Comel pada Kek -->
+        <circle cx="80" cy="144" r="4" fill="#5b3746" />
+        <circle cx="120" cy="144" r="4" fill="#5b3746" />
+        <circle cx="71" cy="149" r="5" fill="#ff7aa8" opacity="0.55" />
+        <circle cx="129" cy="149" r="5" fill="#ff7aa8" opacity="0.55" />
+        <path d="M93 147 Q100 155 107 147" stroke="#5b3746" stroke-width="3" stroke-linecap="round" fill="none" />
+
+        <!-- Taburan Warna-warni -->
+        <circle cx="72" cy="78" r="2.5" fill="#ff5c8a" />
+        <circle cx="100" cy="76" r="2.5" fill="#b565f7" />
+        <circle cx="126" cy="79" r="2.5" fill="#ffbe0b" />
+        <circle cx="88" cy="116" r="2.5" fill="#ff5c8a" />
+        <circle cx="114" cy="118" r="2.5" fill="#7bdff2" />
+
+        <!-- Lilin -->
+        <rect x="95" y="42" width="10" height="28" rx="4" fill="#ffdf6b" />
+        <path d="M95 50 L105 46 M95 58 L105 54 M95 66 L105 62" stroke="#ff9f1c" stroke-width="2" />
+
+        <!-- Api Lilin -->
+        <g class="flame" id="candle-flame">
+          <path d="M100 18 C92 30 91 40 100 42 C109 40 108 30 100 18 Z" fill="#ff9f1c" />
+          <path d="M100 25 C96 32 95 38 100 40 C105 38 104 32 100 25 Z" fill="#fff3b0" />
+        </g>
+      </svg>
+      <div class="cake-hint" id="cake-hint">🕯️ HAA TEKAN BUTTON NI UNTUK TIUP LILIN</div>
+    </div>
+
+    <div class="card-subtitle">Happy Birthday</div>
+    <h1 class="card-title" id="card-title">Happy Birthday</h1>
+
+    <!-- Ruang Ucapan -->
+    <div class="wish-box">
+      <p class="wish-text" id="wish-text"></p>
+      <div class="signature" id="signature"></div>
+    </div>
+
+    <!-- Butang Interaktif -->
+    <div class="actions">
+      <button class="cute-btn btn-primary" id="hug-btn">CUBA TEKAN NI WEH🤗💖</button>
+      <button class="cute-btn btn-secondary" id="confetti-btn">HAA YANG NI PULAK 🎉</button>
+    </div>
+  </main>
+
+  <div class="hug-toast" id="hug-toast">💖 FUYYOHH BANYAKNYAA!</div>
+
+  <script>
+    // 1. Masukkan teks ucapan daripada TETAPAN_KAD
+    document.getElementById('intro-badge').textContent = `✨ Ada something ni ${TETAPAN_KAD.namaTemanWanita}! ✨`;
+    document.getElementById('card-title').textContent = `Selamat Hari Lahir, ${TETAPAN_KAD.namaTemanWanita}! 🎂`;
+    document.getElementById('wish-text').textContent = TETAPAN_KAD.ucapanSaya;
+    document.getElementById('signature').textContent = TETAPAN_KAD.namaAnda;
+
+    // 2. Animasi Hati & Sparkle Latar Belakang
+    const bgContainer = document.getElementById('floating-bg');
+    const bgEmojis = ['💖', '🌸', '✨', '🎀', '💗', '🦋', '🍓'];
+
+    function createFloatingItems() {
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('span');
+        el.className = 'float-item';
+        el.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (16 + Math.random() * 18) + 'px';
+        el.style.animationDuration = (7 + Math.random() * 8) + 's';
+        el.style.animationDelay = (-Math.random() * 12) + 's';
+        bgContainer.appendChild(el);
+      }
+    }
+    createFloatingItems();
+
+    // 3. Sistem Konfeti Ringan (Canvas)
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const confettiColors = ['#ff5c8a', '#ff9ebb', '#ffd166', '#b565f7', '#7bdff2', '#ff85a1'];
+
+    function launchConfetti(count = 110) {
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          w: 7 + Math.random() * 7,
+          h: 6 + Math.random() * 10,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.5,
+          rotation: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 9,
+          opacity: 1
+        });
+      }
+      if (!animationId) updateConfetti();
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vr;
+        p.vy += 0.04; // graviti lembut
+        if (p.y > canvas.height - 60) p.opacity -= 0.02;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter((p) => p.y < canvas.height + 30 && p.opacity > 0);
+
+      if (confettiPieces.length > 0) {
+        animationId = requestAnimationFrame(updateConfetti);
+      } else {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+
+    // 4. Muzik Kotak Muzik "Happy Birthday" (Web Audio API - Tiada fail luar diperlukan)
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+
+    // Nada lagu Happy Birthday (frekuensi Hz & tempoh saat)
+    const melody = [
+      [261.63, 0.32], [261.63, 0.22], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 0.9],
+      [261.63, 0.32], [261.63, 0.22], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 0.9],
+      [261.63, 0.32], [261.63, 0.22], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.85],
+      [466.16, 0.32], [466.16, 0.22], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.1]
+    ];
+
+    function playNote(freq, duration) {
+      if (!audioCtx || !musicPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.02);
+    }
+
+    function startMusicLoop() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicPlaying = true;
+      updateMusicBtn();
+
+      let index = 0;
+      function nextNote() {
+        if (!musicPlaying) return;
+        const [freq, dur] = melody[index];
+        playNote(freq, dur * 1.15);
+        index = (index + 1) % melody.length;
+        const pause = index === 0 ? 1200 : dur * 1000;
+        musicTimer = setTimeout(nextNote, pause);
+      }
+      nextNote();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      updateMusicBtn();
+    }
+
+    function updateMusicBtn() {
+      const btn = document.getElementById('music-toggle');
+      btn.textContent = musicPlaying ? '🔊 Muzik: ON' : '🔇 Muzik: OFF';
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      if (musicPlaying) stopMusic();
+      else startMusicLoop();
+    });
+
+    // 5. Buka Sampul Surat
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const cardContainer = document.getElementById('card-container');
+
+    document.getElementById('open-card-btn').addEventListener('click', () => {
+      envelopeScreen.classList.add('hide');
+      setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+        cardContainer.classList.add('show');
+        launchConfetti(130);
+        startMusicLoop();
+      }, 380);
+    });
+
+    // 6. Tiup Lilin Interaktif
+    let candleBlown = false;
+    const flame = document.getElementById('candle-flame');
+    const cakeHint = document.getElementById('cake-hint');
+
+    document.getElementById('cake-area').addEventListener('click', () => {
+      if (!candleBlown) {
+        candleBlown = true;
+        flame.classList.add('blown');
+        cakeHint.textContent = '✨ YAY 💖';
+        launchConfetti(80);
+      } else {
+        candleBlown = false;
+        flame.classList.remove('blown');
+        cakeHint.textContent = '🕯️ Tekan je lagi kalau nak tiup lilin tu';
+      }
+    });
+
+    // 7. Butang Pelukan & Konfeti
+    let toastTimeout = null;
+    const toast = document.getElementById('hug-toast');
+
+    document.getElementById('hug-btn').addEventListener('click', () => {
+      launchConfetti(65);
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    });
+
+    document.getElementById('confetti-btn').addEventListener('click', () => {
+      launchConfetti(100);
+    });
+  </script>
+</body>
+</html>
